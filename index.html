@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wi-Fi診断 — Web会議の快適さをチェック</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Noto+Sans+JP:wght@300;400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
+<div class="container">
+  <header>
+    <div class="badge">WEB会議 品質診断ツール</div>
+    <h1>あなたのWi-Fiは<br><span>Web会議に</span>使えますか？</h1>
+    <p class="subtitle">Ping・Jitter・通信速度を測定して、<br>ZoomやTeamsの快適さをリアルタイム判定します。</p>
+  </header>
+
+  <!-- ① START -->
+  <div id="screen-start" class="screen active">
+    <button class="start-btn" id="startBtn" onclick="startMeasure()">
+      <div class="start-btn-inner">START</div>
+    </button>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="icon">⚡</div>
+        <div class="label">PING</div>
+        <div class="desc">応答速度。<br>会話のズレに直結</div>
+      </div>
+      <div class="info-card">
+        <div class="icon">🌊</div>
+        <div class="label">JITTER</div>
+        <div class="desc">遅延の揺らぎ。<br>映像乱れの主因</div>
+      </div>
+      <div class="info-card">
+        <div class="icon">⬇️</div>
+        <div class="label">DOWNLOAD</div>
+        <div class="desc">相手映像を<br>受信する速度</div>
+      </div>
+      <div class="info-card">
+        <div class="icon">⬆️</div>
+        <div class="label">UPLOAD</div>
+        <div class="desc">自分の映像を<br>送る速度</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ② MEASURING -->
+  <div id="screen-measuring" class="screen">
+    <div class="radar-wrap">
+      <div class="radar-ring"></div>
+      <div class="radar-ring"></div>
+      <div class="radar-ring"></div>
+      <div class="radar-sweep"></div>
+      <div class="radar-dot"></div>
+    </div>
+
+    <div class="measure-step" id="measureStep">接続を確認中...</div>
+    <div class="measure-progress-bar">
+      <div class="measure-progress-fill" id="progressFill"></div>
+    </div>
+
+    <ul class="step-list">
+      <li class="step-item" id="step-ping"><span class="step-dot"></span>Ping（応答速度）を測定</li>
+      <li class="step-item" id="step-jitter"><span class="step-dot"></span>Jitter（遅延の揺らぎ）を計算</li>
+      <li class="step-item" id="step-dl"><span class="step-dot"></span>ダウンロード速度を測定</li>
+      <li class="step-item" id="step-ul"><span class="step-dot"></span>アップロード速度を測定</li>
+    </ul>
+  </div>
+
+  <!-- ③ RESULT -->
+  <div id="screen-result" class="screen">
+    <div id="verdictCard" class="verdict-card">
+      <span id="verdictEmoji" class="verdict-emoji"></span>
+      <div id="verdictTitle" class="verdict-title"></div>
+      <div id="verdictDesc" class="verdict-desc"></div>
+    </div>
+
+    <span class="section-label">— 測定値の詳細</span>
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="m-label"><span class="dot" id="dot-ping"></span>PING</div>
+        <div class="m-value"><span id="val-ping">--</span><span class="m-unit">ms</span></div>
+        <div class="m-judge" id="judge-ping"></div>
+      </div>
+      <div class="metric-card">
+        <div class="m-label"><span class="dot" id="dot-jitter"></span>JITTER</div>
+        <div class="m-value"><span id="val-jitter">--</span><span class="m-unit">ms</span></div>
+        <div class="m-judge" id="judge-jitter"></div>
+      </div>
+      <div class="metric-card">
+        <div class="m-label"><span class="dot" id="dot-dl"></span>DOWNLOAD</div>
+        <div class="m-value"><span id="val-dl">--</span><span class="m-unit">Mbps</span></div>
+        <div class="m-judge" id="judge-dl"></div>
+      </div>
+      <div class="metric-card">
+        <div class="m-label"><span class="dot" id="dot-ul"></span>UPLOAD</div>
+        <div class="m-value"><span id="val-ul">--</span><span class="m-unit">Mbps</span></div>
+        <div class="m-judge" id="judge-ul"></div>
+      </div>
+    </div>
+
+    <span class="section-label">— Web会議ツール 対応状況</span>
+    <div class="compat-list" id="compatList"></div>
+
+    <button class="retry-btn" onclick="resetAll()">🔄 もう一度テストする</button>
+  </div>
+</div>
+
+<footer>© 2025 Wi-Fi診断ツール — Powered by Frontend JS</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
